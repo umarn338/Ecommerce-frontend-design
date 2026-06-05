@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail — LuxeShop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/product-detail.css" />
+</head>
+<body data-page="products">
+
+  <div id="header-placeholder"></div>
+
+  <section class="section-sm">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb" id="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="products.html">Products</a>
+        <span class="breadcrumb-sep">›</span>
+        <span id="breadcrumbProduct">Product</span>
+      </div>
+
+      <!-- Product Layout -->
+      <div class="product-detail-layout">
+
+        <!-- ============================
+             IMAGE GALLERY
+        ============================= -->
+        <div class="product-gallery">
+          <div class="gallery-thumbnails" id="galleryThumbs"></div>
+          <div class="gallery-main">
+            <div class="gallery-main-img" id="galleryMain">
+              <img src="" alt="Product" id="mainProductImage" />
+              <div class="gallery-zoom-hint">🔍 Hover to zoom</div>
+            </div>
+            <div class="gallery-badge-area" id="galleryBadge"></div>
+          </div>
+        </div>
+
+        <!-- ============================
+             PRODUCT INFO
+        ============================= -->
+        <div class="product-info">
+          <p class="product-category" id="detailCategory">Category</p>
+          <h1 class="product-detail-title" id="detailName">Product Name</h1>
+
+          <!-- Rating -->
+          <div class="product-rating" style="margin-bottom: var(--space-lg);">
+            <span class="stars" id="detailStars">★★★★★</span>
+            <span class="rating-count" id="detailReviews">(0 reviews)</span>
+            <span style="color:var(--color-success); font-size:0.8rem; font-weight:600; margin-left:8px;">✓ Verified</span>
+          </div>
+
+          <!-- Price -->
+          <div class="product-price detail-price" id="detailPrice">
+            <span class="price-current">$0</span>
+          </div>
+
+          <p class="detail-saving" id="detailSaving"></p>
+
+          <div class="detail-divider"></div>
+
+          <!-- Size Selector -->
+          <div class="option-group" id="sizeGroup" style="display:none;">
+            <div class="option-label">
+              Size: <strong id="selectedSize">—</strong>
+              <a href="#" style="font-size:0.78rem; color:var(--color-accent); margin-left:auto;">Size Guide</a>
+            </div>
+            <div class="size-options" id="sizeOptions">
+              <button class="size-btn" onclick="selectSize(this)">XS</button>
+              <button class="size-btn" onclick="selectSize(this)">S</button>
+              <button class="size-btn active" onclick="selectSize(this)">M</button>
+              <button class="size-btn" onclick="selectSize(this)">L</button>
+              <button class="size-btn" onclick="selectSize(this)">XL</button>
+            </div>
+          </div>
+
+          <!-- Color Selector -->
+          <div class="option-group" id="colorGroup" style="display:none;">
+            <div class="option-label">
+              Color: <strong id="selectedColor">Midnight Black</strong>
+            </div>
+            <div class="color-options">
+              <button class="color-swatch active" style="background:#1a1a2e;" title="Midnight Black" onclick="selectColor(this, 'Midnight Black')"></button>
+              <button class="color-swatch" style="background:#e94560;" title="Cherry Red" onclick="selectColor(this, 'Cherry Red')"></button>
+              <button class="color-swatch" style="background:#f5a623;" title="Golden Yellow" onclick="selectColor(this, 'Golden Yellow')"></button>
+              <button class="color-swatch" style="background:#2d7d9a;" title="Ocean Blue" onclick="selectColor(this, 'Ocean Blue')"></button>
+              <button class="color-swatch" style="background:#6c757d;" title="Slate Gray" onclick="selectColor(this, 'Slate Gray')"></button>
+            </div>
+          </div>
+
+          <!-- Quantity + Cart -->
+          <div class="qty-cart-row">
+            <div class="qty-control">
+              <button onclick="adjustQty(-1)" class="qty-btn">−</button>
+              <span id="qtyDisplay">1</span>
+              <button onclick="adjustQty(1)" class="qty-btn">+</button>
+            </div>
+            <button class="btn btn-primary btn-lg flex-1" id="addCartBtn" onclick="handleAddToCart()">
+              🛒 Add to Cart
+            </button>
+            <button class="btn btn-outline wishlist-btn" id="wishlistBtn" onclick="toggleWishlist(this)" title="Wishlist">
+              ♡
+            </button>
+          </div>
+
+          <button class="btn btn-secondary btn-lg" style="width:100%; justify-content:center; margin-top:var(--space-sm);" onclick="handleBuyNow()">
+            ⚡ Buy Now
+          </button>
+
+          <div class="detail-divider"></div>
+
+          <!-- Trust Badges -->
+          <div class="product-trust">
+            <div class="trust-row">
+              <span>🚚</span> <span>Free shipping on this order</span>
+            </div>
+            <div class="trust-row">
+              <span>↩️</span> <span>Free 30-day returns</span>
+            </div>
+            <div class="trust-row">
+              <span>🔒</span> <span>Secure checkout guaranteed</span>
+            </div>
+            <div class="trust-row">
+              <span>🎁</span> <span>Gift wrapping available</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- .product-detail-layout -->
+
+      <!-- ============================
+           TABS: Description / Specs / Reviews
+      ============================= -->
+      <div class="product-tabs" style="margin-top:var(--space-2xl);">
+        <div class="tabs-nav">
+          <button class="tab-btn active" onclick="openTab(this, 'tab-desc')">Description</button>
+          <button class="tab-btn" onclick="openTab(this, 'tab-specs')">Specifications</button>
+          <button class="tab-btn" onclick="openTab(this, 'tab-reviews')">Reviews <span class="tab-count" id="reviewsTabCount">(0)</span></button>
+        </div>
+
+        <!-- Description Tab -->
+        <div class="tab-panel active" id="tab-desc">
+          <div class="tab-content-inner">
+            <h3>About This Product</h3>
+            <p id="productDescription">Loading product information...</p>
+            <div class="product-highlights" id="productHighlights"></div>
+          </div>
+        </div>
+
+        <!-- Specs Tab -->
+        <div class="tab-panel" id="tab-specs">
+          <div class="tab-content-inner">
+            <h3>Technical Specifications</h3>
+            <table class="specs-table" id="specsTable">
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div class="tab-panel" id="tab-reviews">
+          <div class="tab-content-inner">
+            <div class="reviews-summary">
+              <div class="reviews-score">
+                <div class="score-big" id="scoreDisplay">4.8</div>
+                <div class="stars" style="font-size:1.4rem;" id="scoreStars">★★★★★</div>
+                <p id="scoreReviews">Based on 0 reviews</p>
+              </div>
+              <div class="reviews-bars">
+                <div class="review-bar-row">
+                  <span>5★</span>
+                  <div class="review-bar"><div class="review-bar-fill" style="width:72%"></div></div>
+                  <span>72%</span>
+                </div>
+                <div class="review-bar-row">
+                  <span>4★</span>
+                  <div class="review-bar"><div class="review-bar-fill" style="width:18%"></div></div>
+                  <span>18%</span>
+                </div>
+                <div class="review-bar-row">
+                  <span>3★</span>
+                  <div class="review-bar"><div class="review-bar-fill" style="width:6%"></div></div>
+                  <span>6%</span>
+                </div>
+                <div class="review-bar-row">
+                  <span>2★</span>
+                  <div class="review-bar"><div class="review-bar-fill" style="width:3%"></div></div>
+                  <span>3%</span>
+                </div>
+                <div class="review-bar-row">
+                  <span>1★</span>
+                  <div class="review-bar"><div class="review-bar-fill" style="width:1%"></div></div>
+                  <span>1%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review Cards -->
+            <div class="reviews-list" id="reviewsList"></div>
+
+            <!-- Write Review Form -->
+            <div class="review-form-section">
+              <h4>Write a Review</h4>
+              <div class="star-selector" id="starSelector">
+                <span class="star-pick" data-val="1" onclick="pickStar(1)">★</span>
+                <span class="star-pick" data-val="2" onclick="pickStar(2)">★</span>
+                <span class="star-pick" data-val="3" onclick="pickStar(3)">★</span>
+                <span class="star-pick" data-val="4" onclick="pickStar(4)">★</span>
+                <span class="star-pick" data-val="5" onclick="pickStar(5)">★</span>
+              </div>
+              <input type="text" id="reviewName" placeholder="Your name" class="review-input" />
+              <textarea id="reviewText" placeholder="Share your experience with this product..." class="review-textarea"></textarea>
+              <button class="btn btn-primary" onclick="submitReview()">Submit Review</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================
+           RELATED PRODUCTS
+      ============================= -->
+      <div style="margin-top:var(--space-3xl);">
+        <div style="margin-bottom:var(--space-xl);">
+          <p class="eyebrow">You might also like</p>
+          <h2 class="section-title">Related Products</h2>
+        </div>
+        <div class="products-grid" id="relatedProducts" style="grid-template-columns:repeat(4,1fr);"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    let currentProduct = null;
+    let currentQty = 1;
+    let selectedStarRating = 0;
+    let isWishlisted = false;
+
+    const productDescriptions = {
+      default: "Experience unparalleled quality with this premium product, meticulously crafted for those who demand the best. Every detail has been considered to deliver maximum performance, comfort, and aesthetic appeal.",
+    };
+
+    const productSpecs = {
+      Electronics: [['Brand', 'LuxeBrand'], ['Model Year', '2025'], ['Connectivity', 'Bluetooth 5.3, USB-C'], ['Battery', 'Up to 30 hours'], ['Weight', '250g'], ['Warranty', '2 Years'], ['In the Box', 'Product, Cable, Manual, Carrying Case']],
+      Fashion: [['Material', '100% Premium Cotton / Leather'], ['Sizes', 'XS, S, M, L, XL, XXL'], ['Care', 'Machine wash 30°C'], ['Origin', 'Made in Italy'], ['Season', 'All Season'], ['Fit', 'Regular Fit']],
+      Sports: [['Material', 'High-Performance Polyester'], ['Sizes', '36-46 EU / 4-12 US'], ['Weight', '280g per shoe'], ['Sole', 'Non-slip rubber'], ['Season', 'All Season'], ['Warranty', '1 Year']],
+      Home: [['Material', 'Premium Stainless Steel / Ceramic'], ['Dimensions', '30 × 20 × 15 cm'], ['Capacity', '1.5 Liters'], ['Power', '1200W'], ['Certifications', 'CE, FDA'], ['Warranty', '3 Years']],
+      Beauty: [['Volume', '100ml'], ['Type', 'Eau de Parfum'], ['Longevity', '8-10 hours'], ['Projection', 'Moderate'], ['Season', 'Spring / Summer'], ['Gender', 'Unisex']],
+    };
+
+    const allReviews = [
+      { name: 'Alex R.',   rating: 5, date: 'May 2025', text: 'Absolutely love this! Exceeded all my expectations. The quality is superb and delivery was lightning fast. Will definitely buy again!' },
+      { name: 'Maria K.',  rating: 5, date: 'April 2025', text: 'Perfect in every way. The product looks even better in person. Great value for the price — highly recommend to anyone.' },
+      { name: 'David L.',  rating: 4, date: 'March 2025', text: 'Really good product overall. Minor issue with initial setup but customer support was very helpful and sorted it quickly.' },
+    ];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id')) || 1;
+      currentProduct = products.find(p => p.id === id) || products[0];
+      loadProduct(currentProduct);
+    });
+
+    function loadProduct(p) {
+      // Breadcrumb
+      document.getElementById('breadcrumbProduct').textContent = p.name;
+      document.title = `${p.name} — LuxeShop`;
+
+      // Basic info
+      document.getElementById('detailCategory').textContent = p.category;
+      document.getElementById('detailName').textContent = p.name;
+      document.getElementById('detailStars').textContent = '★'.repeat(Math.floor(p.rating)) + '☆'.repeat(5 - Math.floor(p.rating));
+      document.getElementById('detailReviews').textContent = `(${p.reviews} reviews)`;
+      document.getElementById('reviewsTabCount').textContent = `(${p.reviews})`;
+      document.getElementById('scoreDisplay').textContent = p.rating.toFixed(1);
+      document.getElementById('scoreStars').textContent = '★'.repeat(Math.floor(p.rating)) + '☆'.repeat(5 - Math.floor(p.rating));
+      document.getElementById('scoreReviews').textContent = `Based on ${p.reviews} reviews`;
+
+      // Price
+      document.getElementById('detailPrice').innerHTML = `
+        <span class="price-current">$${p.price}</span>
+        <span class="price-original">$${p.original}</span>
+        <span class="price-discount">-${p.discount}</span>
+      `;
+      document.getElementById('detailSaving').innerHTML =
+        `<span style="color:var(--color-success); font-weight:600;">✓ You save $${p.original - p.price}!</span>`;
+
+      // Badge
+      if (p.badge) {
+        document.getElementById('galleryBadge').innerHTML = `<span class="badge badge-${p.badge}">${p.badge.toUpperCase()}</span>`;
+      }
+
+      // Images
+      const imgs = [p.image, p.image.replace('w=400', 'w=800'), p.image.replace('q=80', 'q=90')];
+      document.getElementById('mainProductImage').src = p.image;
+      document.getElementById('mainProductImage').alt = p.name;
+      document.getElementById('galleryThumbs').innerHTML = imgs.map((src, i) => `
+        <button class="thumb-btn ${i === 0 ? 'active' : ''}" onclick="setMainImage(this, '${src}')">
+          <img src="${src}" alt="View ${i+1}" loading="lazy" />
+        </button>
+      `).join('');
+
+      // Show size / color based on category
+      if (['Fashion', 'Sports'].includes(p.category)) {
+        document.getElementById('sizeGroup').style.display = 'block';
+        document.getElementById('colorGroup').style.display = 'block';
+      }
+
+      // Description
+      document.getElementById('productDescription').textContent = productDescriptions.default;
+      document.getElementById('productHighlights').innerHTML = `
+        <h4 style="margin-bottom:12px; font-family:var(--font-display);">Key Features</h4>
+        <ul class="highlights-list">
+          <li>✦ Premium quality materials and craftsmanship</li>
+          <li>✦ Designed for everyday use with durability in mind</li>
+          <li>✦ Comes with full manufacturer warranty</li>
+          <li>✦ Customer favourite — rated #1 in its category</li>
+          <li>✦ Eco-friendly packaging and sustainable sourcing</li>
+        </ul>
+      `;
+
+      // Specs
+      const specs = productSpecs[p.category] || productSpecs.Electronics;
+      document.querySelector('#specsTable tbody').innerHTML = specs.map(([label, val]) =>
+        `<tr><td class="spec-label">${label}</td><td>${val}</td></tr>`
+      ).join('');
+
+      // Reviews
+      document.getElementById('reviewsList').innerHTML = allReviews.map(r => `
+        <div class="review-card">
+          <div class="review-header">
+            <img src="https://i.pravatar.cc/40?u=${r.name}" alt="${r.name}" class="reviewer-avatar" />
+            <div>
+              <strong>${r.name}</strong>
+              <span class="stars" style="font-size:0.85rem; margin-left:8px;">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+            </div>
+            <span class="review-date">${r.date}</span>
+          </div>
+          <p class="review-text">${r.text}</p>
+          <div class="review-helpful">
+            <button onclick="this.textContent='👍 Helpful (1)'; this.style.color='var(--color-accent)'">👍 Helpful</button>
+            <button onclick="showToast('Report submitted.')">⚑ Report</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Related products
+      const related = products.filter(p2 => p2.category === p.category && p2.id !== p.id).slice(0, 4);
+      document.getElementById('relatedProducts').innerHTML = related.map(rp => buildProductCard(rp, '../')).join('');
+    }
+
+    function setMainImage(btn, src) {
+      document.getElementById('mainProductImage').src = src;
+      document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectSize(btn) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('selectedSize').textContent = btn.textContent;
+    }
+
+    function selectColor(btn, name) {
+      document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('selectedColor').textContent = name;
+    }
+
+    function adjustQty(delta) {
+      currentQty = Math.max(1, Math.min(99, currentQty + delta));
+      document.getElementById('qtyDisplay').textContent = currentQty;
+    }
+
+    function handleAddToCart() {
+      addToCart(currentProduct.name);
+      const btn = document.getElementById('addCartBtn');
+      btn.textContent = '✓ Added!';
+      btn.style.background = 'var(--color-success)';
+      setTimeout(() => { btn.innerHTML = '🛒 Add to Cart'; btn.style.background = ''; }, 2000);
+    }
+
+    function handleBuyNow() {
+      showToast('Redirecting to checkout...');
+    }
+
+    function toggleWishlist(btn) {
+      isWishlisted = !isWishlisted;
+      btn.textContent = isWishlisted ? '♥' : '♡';
+      btn.style.color = isWishlisted ? 'var(--color-accent)' : '';
+      btn.style.borderColor = isWishlisted ? 'var(--color-accent)' : '';
+      showToast(isWishlisted ? '♥ Added to wishlist!' : '♡ Removed from wishlist.');
+    }
+
+    function openTab(btn, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function pickStar(val) {
+      selectedStarRating = val;
+      document.querySelectorAll('.star-pick').forEach((s, i) => {
+        s.style.color = i < val ? 'var(--color-gold)' : 'var(--color-border)';
+      });
+    }
+
+    function submitReview() {
+      const name = document.getElementById('reviewName').value.trim();
+      const text = document.getElementById('reviewText').value.trim();
+      if (!name || !text || !selectedStarRating) {
+        showToast('Please fill in all fields and select a rating.');
+        return;
+      }
+      const newReview = { name, rating: selectedStarRating, date: 'Just now', text };
+      const list = document.getElementById('reviewsList');
+      list.insertAdjacentHTML('afterbegin', `
+        <div class="review-card" style="border-left:3px solid var(--color-accent);">
+          <div class="review-header">
+            <img src="https://i.pravatar.cc/40?u=${name}" alt="${name}" class="reviewer-avatar" />
+            <div>
+              <strong>${name}</strong>
+              <span class="stars" style="font-size:0.85rem; margin-left:8px;">${'★'.repeat(selectedStarRating)}${'☆'.repeat(5-selectedStarRating)}</span>
+            </div>
+            <span class="review-date">Just now</span>
+          </div>
+          <p class="review-text">${text}</p>
+        </div>
+      `);
+      document.getElementById('reviewName').value = '';
+      document.getElementById('reviewText').value = '';
+      selectedStarRating = 0;
+      document.querySelectorAll('.star-pick').forEach(s => s.style.color = '');
+      showToast('✓ Review submitted! Thank you.');
+    }
+  </script>
+</body>
+</html>

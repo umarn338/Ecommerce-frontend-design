@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeShop — Premium eCommerce Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body data-page="home">
+
+  <!-- Header & Nav (injected by JS) -->
+  <div id="header-placeholder"></div>
+
+  <!-- ============================
+       HERO SECTION
+  ============================= -->
+  <section class="hero">
+    <div class="hero-slider" id="heroSlider">
+
+      <!-- Slide 1 -->
+      <div class="hero-slide active">
+        <div class="hero-bg" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);"></div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-text animate-fade-up">
+              <span class="eyebrow">New Season 2025</span>
+              <h1 class="hero-title">Elevate Your<br><span class="hero-accent">Style &amp; Space</span></h1>
+              <p class="hero-desc">Discover our curated collection of premium products — from cutting-edge electronics to timeless fashion, all at unbeatable prices.</p>
+              <div class="hero-actions">
+                <a href="pages/products.html" class="btn btn-primary btn-lg">Shop Now →</a>
+                <a href="#featured" class="btn btn-outline-white btn-lg">Explore More</a>
+              </div>
+              <div class="hero-stats">
+                <div class="hero-stat"><strong>50K+</strong><span>Happy Customers</span></div>
+                <div class="hero-stat-sep"></div>
+                <div class="hero-stat"><strong>10K+</strong><span>Products</span></div>
+                <div class="hero-stat-sep"></div>
+                <div class="hero-stat"><strong>4.9★</strong><span>Avg. Rating</span></div>
+              </div>
+            </div>
+            <div class="hero-image animate-fade-up-delay-2">
+              <div class="hero-image-card">
+                <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=80" alt="Fashion Collection" />
+                <div class="hero-image-badge">
+                  <span class="badge badge-sale">UP TO 60% OFF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide">
+        <div class="hero-bg" style="background: linear-gradient(135deg, #2d1b69 0%, #11998e 100%);"></div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-text">
+              <span class="eyebrow">Tech Deals Week</span>
+              <h1 class="hero-title">Latest <span class="hero-accent">Tech &amp;<br>Gadgets</span></h1>
+              <p class="hero-desc">Explore the newest in consumer electronics — smartwatches, audio gear, and more. All tested, all trusted.</p>
+              <div class="hero-actions">
+                <a href="pages/products.html" class="btn btn-primary btn-lg">Shop Electronics →</a>
+              </div>
+            </div>
+            <div class="hero-image">
+              <div class="hero-image-card">
+                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700&q=80" alt="Tech Products" />
+                <div class="hero-image-badge">
+                  <span class="badge badge-new">JUST DROPPED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Slider Controls -->
+    <div class="hero-dots">
+      <button class="hero-dot active" onclick="goToSlide(0)"></button>
+      <button class="hero-dot" onclick="goToSlide(1)"></button>
+    </div>
+    <button class="hero-arrow hero-arrow-prev" onclick="changeSlide(-1)">‹</button>
+    <button class="hero-arrow hero-arrow-next" onclick="changeSlide(1)">›</button>
+  </section>
+
+  <!-- ============================
+       TRUST BAR
+  ============================= -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon">🚚</span>
+          <div>
+            <strong>Free Shipping</strong>
+            <span>On orders over $50</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">↩️</span>
+          <div>
+            <strong>Easy Returns</strong>
+            <span>30-day hassle-free</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🔒</span>
+          <div>
+            <strong>Secure Payment</strong>
+            <span>256-bit SSL encrypted</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">💬</span>
+          <div>
+            <strong>24/7 Support</strong>
+            <span>We're here to help</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CATEGORY GRID
+  ============================= -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:var(--space-2xl);" class="reveal">
+        <p class="eyebrow">Browse by</p>
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Find exactly what you're looking for across our curated departments.</p>
+      </div>
+
+      <div class="category-grid reveal">
+        <a href="pages/products.html?cat=electronics" class="category-card category-card-large">
+          <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=600&q=80" alt="Electronics" />
+          <div class="category-overlay">
+            <h3>Electronics</h3>
+            <span>240+ Products</span>
+          </div>
+        </a>
+        <a href="pages/products.html?cat=fashion" class="category-card">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Fashion" />
+          <div class="category-overlay">
+            <h3>Fashion</h3>
+            <span>380+ Products</span>
+          </div>
+        </a>
+        <a href="pages/products.html?cat=home" class="category-card">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=400&q=80" alt="Home & Living" />
+          <div class="category-overlay">
+            <h3>Home &amp; Living</h3>
+            <span>190+ Products</span>
+          </div>
+        </a>
+        <a href="pages/products.html?cat=sports" class="category-card">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="Sports" />
+          <div class="category-overlay">
+            <h3>Sports &amp; Fitness</h3>
+            <span>150+ Products</span>
+          </div>
+        </a>
+        <a href="pages/products.html?cat=beauty" class="category-card">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" alt="Beauty" />
+          <div class="category-overlay">
+            <h3>Beauty</h3>
+            <span>120+ Products</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FEATURED PRODUCTS
+  ============================= -->
+  <section class="section" id="featured" style="background:var(--color-off-white);">
+    <div class="container">
+      <div class="section-header reveal" style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:var(--space-2xl);">
+        <div>
+          <p class="eyebrow">Handpicked for you</p>
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">Our best-selling items, loved by thousands of customers.</p>
+        </div>
+        <a href="pages/products.html" class="btn btn-outline">View All Products →</a>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs reveal" style="margin-bottom:var(--space-xl);">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="Electronics">Electronics</button>
+        <button class="filter-tab" data-filter="Fashion">Fashion</button>
+        <button class="filter-tab" data-filter="Home">Home</button>
+        <button class="filter-tab" data-filter="Sports">Sports</button>
+        <button class="filter-tab" data-filter="Beauty">Beauty</button>
+      </div>
+
+      <div class="products-grid" id="featuredProducts"></div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PROMO BANNER
+  ============================= -->
+  <section class="promo-banner reveal">
+    <div class="container">
+      <div class="promo-grid">
+        <div class="promo-card promo-card-dark">
+          <div class="promo-content">
+            <p class="eyebrow" style="color:var(--color-gold);">Limited Offer</p>
+            <h3>Summer Sale<br>Up to <span style="color:var(--color-accent);">60% OFF</span></h3>
+            <p>Don't miss our biggest sale of the year. Thousands of products at record-low prices.</p>
+            <a href="pages/products.html" class="btn btn-primary">Shop the Sale</a>
+          </div>
+          <div class="promo-image">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=400&q=80" alt="Sale" />
+          </div>
+        </div>
+        <div class="promo-card promo-card-light">
+          <div class="promo-content">
+            <p class="eyebrow" style="color:var(--color-accent);">New Arrivals</p>
+            <h3>Fresh Styles<br>Just <span style="color:var(--color-primary);">Landed</span></h3>
+            <p>Be the first to discover this season's newest trends and most sought-after products.</p>
+            <a href="pages/products.html" class="btn btn-secondary">Explore New</a>
+          </div>
+          <div class="promo-image">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80" alt="New Arrivals" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       TESTIMONIALS
+  ============================= -->
+  <section class="section" style="background:var(--color-off-white);">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:var(--space-2xl);" class="reveal">
+        <p class="eyebrow">What customers say</p>
+        <h2 class="section-title">Loved by Thousands</h2>
+      </div>
+      <div class="testimonials-grid reveal">
+        <div class="testimonial-card">
+          <div class="stars" style="font-size:1rem; margin-bottom:12px;">★★★★★</div>
+          <p>"Absolutely love this store! The product quality is outstanding and delivery was faster than expected. Highly recommend to everyone!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/48?img=1" alt="Sarah M." />
+            <div><strong>Sarah M.</strong><span>New York, USA</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars" style="font-size:1rem; margin-bottom:12px;">★★★★★</div>
+          <p>"I've been shopping here for over a year. The curation is impeccable and customer service is second to none. My go-to for everything."</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/48?img=3" alt="James K." />
+            <div><strong>James K.</strong><span>London, UK</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars" style="font-size:1rem; margin-bottom:12px;">★★★★★</div>
+          <p>"The prices are incredible for the quality you get. My order arrived perfectly packaged. Already placed my third order this month!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/48?img=5" alt="Priya S." />
+            <div><strong>Priya S.</strong><span>Dubai, UAE</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (injected by JS) -->
+  <div id="footer-placeholder"></div>
+
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render featured products
+    document.addEventListener('DOMContentLoaded', function () {
+      const container = document.getElementById('featuredProducts');
+      const featured = products.slice(0, 8);
+      container.innerHTML = featured.map(p => buildProductCard(p)).join('');
+
+      // Filter tabs
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          const filter = this.dataset.filter;
+          const filtered = filter === 'all' ? products.slice(0, 8) : products.filter(p => p.category === filter);
+          container.innerHTML = filtered.map(p => buildProductCard(p)).join('');
+        });
+      });
+    });
+
+    // Hero Slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+
+    function goToSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = n;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    function changeSlide(dir) {
+      let next = (currentSlide + dir + slides.length) % slides.length;
+      goToSlide(next);
+    }
+
+    // Auto-play slider
+    setInterval(() => changeSlide(1), 5000);
+  </script>
+</body>
+</html>

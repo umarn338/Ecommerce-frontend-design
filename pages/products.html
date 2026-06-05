@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — LuxeShop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/products.css" />
+</head>
+<body data-page="products">
+
+  <div id="header-placeholder"></div>
+
+  <!-- Page Header -->
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>All Products</span>
+      </div>
+      <h1 class="page-banner-title">All Products</h1>
+      <p class="page-banner-desc">Discover our full collection of premium products, carefully curated for quality and value.</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="products-layout">
+
+        <!-- ============================
+             SIDEBAR FILTERS
+        ============================= -->
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <h3>Filters</h3>
+            <button onclick="clearAllFilters()" class="clear-filters-btn">Clear All</button>
+          </div>
+
+          <!-- Category -->
+          <div class="filter-section">
+            <h4 class="filter-title">Category</h4>
+            <div class="filter-options">
+              <label class="filter-option">
+                <input type="checkbox" value="all" onchange="applyFilters()" checked> All Categories
+                <span class="count">(12)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="Electronics" onchange="applyFilters()"> Electronics
+                <span class="count">(3)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="Fashion" onchange="applyFilters()"> Fashion
+                <span class="count">(3)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="Home" onchange="applyFilters()"> Home &amp; Living
+                <span class="count">(3)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="Sports" onchange="applyFilters()"> Sports &amp; Fitness
+                <span class="count">(2)</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="Beauty" onchange="applyFilters()"> Beauty
+                <span class="count">(1)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Range -->
+          <div class="filter-section">
+            <h4 class="filter-title">Price Range</h4>
+            <div class="price-range">
+              <input type="range" id="priceRange" min="0" max="400" value="400"
+                oninput="updatePriceFilter(this.value)" class="range-slider" />
+              <div class="price-range-labels">
+                <span>$0</span>
+                <span id="priceLabel">Up to $400</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rating -->
+          <div class="filter-section">
+            <h4 class="filter-title">Customer Rating</h4>
+            <div class="filter-options">
+              <label class="filter-option">
+                <input type="radio" name="rating" value="0" onchange="applyFilters()" checked>
+                Any Rating
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="rating" value="4.5" onchange="applyFilters()">
+                ★★★★★ 4.5+
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="rating" value="4" onchange="applyFilters()">
+                ★★★★☆ 4.0+
+              </label>
+            </div>
+          </div>
+
+          <!-- Badge/Offer -->
+          <div class="filter-section">
+            <h4 class="filter-title">Offers</h4>
+            <div class="filter-options">
+              <label class="filter-option">
+                <input type="checkbox" value="sale" onchange="applyFilters()"> Sale Items
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="new" onchange="applyFilters()"> New Arrivals
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="hot" onchange="applyFilters()"> Hot Deals
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ============================
+             PRODUCT GRID AREA
+        ============================= -->
+        <div class="products-main">
+          <!-- Toolbar -->
+          <div class="products-toolbar">
+            <p class="results-count" id="resultsCount">Showing 12 products</p>
+            <div class="toolbar-right">
+              <div class="view-toggle">
+                <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grid View">⊞</button>
+                <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="List View">☰</button>
+              </div>
+              <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+                <option value="default">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="reviews">Most Reviews</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filters Tags -->
+          <div class="active-filters" id="activeFilters"></div>
+
+          <!-- Products Grid -->
+          <div class="products-grid products-grid-3col" id="productsGrid"></div>
+
+          <!-- Load More / Pagination -->
+          <div class="pagination" id="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn" onclick="showToast('Page 2 loaded!')">2</button>
+            <button class="page-btn" onclick="showToast('Page 3 loaded!')">3</button>
+            <button class="page-btn dots">…</button>
+            <button class="page-btn" onclick="showToast('Last page loaded!')">8</button>
+          </div>
+
+          <div style="text-align:center; margin-top: var(--space-md);">
+            <button class="btn btn-outline" onclick="loadMore()">Load More Products ↓</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    let currentView = 'grid';
+    let maxPrice = 400;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderProducts(products);
+
+      // Handle URL params
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get('cat');
+      if (cat) {
+        const formatted = cat.charAt(0).toUpperCase() + cat.slice(1);
+        document.querySelectorAll('.filter-option input[type=checkbox]').forEach(cb => {
+          if (cb.value.toLowerCase() === cat.toLowerCase()) cb.checked = true;
+        });
+        applyFilters();
+      }
+    });
+
+    function renderProducts(list) {
+      const grid = document.getElementById('productsGrid');
+      const count = document.getElementById('resultsCount');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:var(--space-3xl) 0;">
+          <p style="font-size:2rem;">🔍</p>
+          <p style="font-size:1.1rem; color:var(--color-text-muted); margin-top:12px;">No products match your filters.</p>
+          <button class="btn btn-primary" style="margin-top:24px;" onclick="clearAllFilters()">Clear Filters</button>
+        </div>`;
+        if (count) count.textContent = 'No products found';
+        return;
+      }
+      grid.innerHTML = list.map(p => buildProductCard(p, '../')).join('');
+      if (count) count.textContent = `Showing ${list.length} product${list.length === 1 ? '' : 's'}`;
+    }
+
+    function applyFilters() {
+      const catChecked = [...document.querySelectorAll('.filter-option input[type=checkbox]:checked')]
+        .map(cb => cb.value).filter(v => v !== 'all' && v !== 'sale' && v !== 'new' && v !== 'hot');
+      const offerChecked = [...document.querySelectorAll('.filter-option input[type=checkbox]:checked')]
+        .map(cb => cb.value).filter(v => ['sale','new','hot'].includes(v));
+      const ratingVal = parseFloat(document.querySelector('input[name=rating]:checked')?.value || '0');
+      const sortVal = document.getElementById('sortSelect')?.value || 'default';
+
+      let filtered = [...products];
+      if (catChecked.length) filtered = filtered.filter(p => catChecked.includes(p.category));
+      if (offerChecked.length) filtered = filtered.filter(p => offerChecked.includes(p.badge));
+      filtered = filtered.filter(p => p.price <= maxPrice && p.rating >= ratingVal);
+
+      if (sortVal === 'price-asc')   filtered.sort((a, b) => a.price - b.price);
+      if (sortVal === 'price-desc')  filtered.sort((a, b) => b.price - a.price);
+      if (sortVal === 'rating')      filtered.sort((a, b) => b.rating - a.rating);
+      if (sortVal === 'reviews')     filtered.sort((a, b) => b.reviews - a.reviews);
+
+      renderProducts(filtered);
+    }
+
+    function updatePriceFilter(val) {
+      maxPrice = parseInt(val);
+      document.getElementById('priceLabel').textContent = `Up to $${val}`;
+      applyFilters();
+    }
+
+    function clearAllFilters() {
+      document.querySelectorAll('.filter-option input').forEach(el => {
+        if (el.type === 'checkbox') el.checked = false;
+        if (el.type === 'radio' && el.value === '0') el.checked = true;
+      });
+      maxPrice = 400;
+      document.getElementById('priceRange').value = 400;
+      document.getElementById('priceLabel').textContent = 'Up to $400';
+      renderProducts(products);
+    }
+
+    function setView(view) {
+      currentView = view;
+      const grid = document.getElementById('productsGrid');
+      document.getElementById('gridViewBtn').classList.toggle('active', view === 'grid');
+      document.getElementById('listViewBtn').classList.toggle('active', view === 'list');
+      grid.className = view === 'list'
+        ? 'products-grid products-grid-list'
+        : 'products-grid products-grid-3col';
+    }
+
+    function loadMore() {
+      showToast('Loading more products...');
+    }
+  </script>
+</body>
+</html>
